@@ -1,0 +1,35 @@
+#nombre: Wilmar Eduardo Palacios Velasquez
+#grupo: 213022_1023
+#problema: 2
+#centro: UNAD Zipaquirá
+
+
+menu=[
+    ["Pechuga a la plancha", "Plato fuerte", 35000 ],
+    ["Filete de pescado", "Plato fuerte", 40000 ],
+    ["Ensalada de frutas", "Entrada", 15000 ],
+    ["Patacones con hogao", "Entrada", 12000 ],
+    ["helado de frutas", "Postre", 8000 ],
+    ["Pastel de chocolate", "Postre", 10000 ]
+]
+
+
+categoria_objetivo= "Plato fuerte"
+precio_umbral= 30000
+descuento= 0.15  # 15% de descuento
+
+
+def calcular_precio_final(categoria, precio_base):
+    if categoria == categoria_objetivo and precio_base > precio_umbral:
+        precio_final = precio_base * (1 - descuento)
+    else:
+        precio_final = precio_base
+    return precio_final
+
+
+for producto in menu:
+    nombre= producto[0]
+    categoria= producto[1]
+    precio_base= producto[2]   
+    precio_final = calcular_precio_final(categoria, precio_base)
+    print(f"\nProducto: {nombre}, \nCategoría: {categoria}, Precio Base: {precio_base}, Precio Final: {precio_final}")
